@@ -9,6 +9,7 @@
 
 (declare ^:dynamic *current-component*)
 
+(def children-sym (js/Symbol "reagent.children"))
 
 ;;; Argv access
 
@@ -466,6 +467,9 @@
       ;; Argv is also stored in the state,
       ;; so reaction fn will always see the latest value.
       (set! (.-argv reagent-state) argv)
+
+      ;; stash children on state so use-children symbol can get it
+      (unchecked-set reagent-state children-sym (extract-children argv))
 
       (batch/mark-rendered reagent-state)
 

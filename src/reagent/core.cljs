@@ -380,3 +380,7 @@
   See doc/Security.md"
   [s]
   (tmpl/UnsafeHTML. s))
+
+
+(defn use-children []
+  (some-> (current-component) (unchecked-get comp/children-sym)))
